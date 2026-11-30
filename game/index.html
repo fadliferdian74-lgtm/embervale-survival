@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — Survive 7 Nights</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="Embervale: a firekeeper survives seven nights in a vale"></canvas>
+
+<!-- HUD: vitals, clock, objective -->
+<div id="hud" class="hidden">
+  <div id="vitals" class="panel">
+    <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-num" class="bar-num">100</span></div>
+    <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+    <div class="bar-row"><span class="bar-label">🔥 Warmth</span><div class="bar"><div id="warmth-fill" class="fill warmth"></div></div><span id="warmth-num" class="bar-num">100</span></div>
+  </div>
+  <div id="clockbox" class="panel">
+    <div id="dial"><div id="dial-hand"></div><div id="dial-sun">☀</div></div>
+    <div id="clock-text"><div id="night-label">Night 1 of 7</div><div id="phase-label">Midday</div></div>
+  </div>
+  <div id="objective" class="panel">Survive 7 nights — light the beacon at dawn of Day 8</div>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+  <div id="hotbar"></div>
+</div>
+
+<!-- Craft menu -->
+<div id="craft-menu" class="panel hidden">
+  <h2>Craft &amp; Build <span class="key-hint">Tab to close</span></h2>
+  <div id="recipes"></div>
+  <p class="craft-note">Campfire cooks food and holds back the night. Walls block prowlers. The beacon is your way home.</p>
+</div>
+
+<!-- Title screen -->
+<div id="screen-title" class="screen">
+  <div class="screen-card">
+    <h1>EMBERVALE</h1>
+    <p class="tagline">You are the last firekeeper of the vale.<br>Survive <b>7 nights</b>. Light the beacon at dawn.</p>
+    <div class="controls">
+      <p><b>WASD / Arrows</b> — move &nbsp; <b>Shift</b> — sprint</p>
+      <p><b>Mouse + Click / Space</b> — strike &nbsp; <b>E</b> — gather / stoke fire</p>
+      <p><b>F</b> — eat &nbsp; <b>Tab</b> — craft &nbsp; <b>1–6</b> — hotbar</p>
+    </div>
+    <p class="start-hint">Gather by day. Build fire before dusk. Hold the light at night.</p>
+    <button id="btn-start">🔥 Begin — Survive Night 1</button>
+    <p class="fine">A complete survival game in one page. No downloads, no network — just you, the vale, and the dark.</p>
+  </div>
+</div>
+
+<!-- Death screen -->
+<div id="screen-dead" class="screen hidden">
+  <div class="screen-card dark">
+    <h1>THE LIGHT GOES OUT</h1>
+    <p id="dead-stats" class="tagline">You survived 0 nights.</p>
+    <p class="start-hint">The vale keeps your embers. Try again — the wood is still there.</p>
+    <button id="btn-retry">↻ Try Again</button>
+  </div>
+</div>
+
+<!-- Victory screen -->
+<div id="screen-win" class="screen hidden">
+  <div class="screen-card bright">
+    <h1>DAWN BREAKS — RESCUED!</h1>
+    <p id="win-stats" class="tagline">Seven nights survived. The beacon burned bright and the rescue came.</p>
+    <p class="start-hint">Embervale is safe. You kept the fire alive.</p>
+    <button id="btn-again">↻ Play Again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
